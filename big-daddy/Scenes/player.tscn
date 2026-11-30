@@ -503,7 +503,6 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=367949364]
 position = Vector2(12, 17)
-scale = Vector2(1.5, 1.5)
 script = ExtResource("1_cvnsp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=766615497]
@@ -519,3 +518,4 @@ shape = SubResource("CapsuleShape2D_qyy32")
 libraries/ = SubResource("AnimationLibrary_pu2lt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148479473]
+zoom = Vector2(2.5, 2.5)
