@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 150.0
+@export_range(0.1, 1.0, 0.05) var carry_speed_multiplier: float = 0.60 # 65% speed while carrying
 
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var carry_point: Marker2D = $CarryPoint
@@ -10,15 +11,16 @@ var last_direction: String = "down"
 var held_log: WoodenLog = null
 var facing_vector: Vector2 = Vector2.DOWN
 
+
 func _physics_process(_delta: float) -> void:
-	# 1. Get input vector (works with WASD or Arrow keys by default)
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	# 2. Move the character
-	velocity = input_dir * speed
+	# Apply weight penalty while holding the log
+	var active_speed: float = speed * (carry_speed_multiplier if held_log != null else 1.0)
+	
+	velocity = input_dir * active_speed
 	move_and_slide()
 	
-	# 3. Update the animation
 	update_animation(input_dir)
 
 func update_animation(input_dir: Vector2) -> void:

@@ -1245,3 +1245,4 @@ position = Vector2(19, 83)
 
 [node name="WoodenLog" parent="." unique_id=107043520 instance=ExtResource("3_8j60k")]
 y_sort_enabled = true
+position = Vector2(83, 49)

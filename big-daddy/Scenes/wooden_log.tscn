@@ -4,6 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://cig0v6b6e6lv" path="res://Sprites/Character/Club.png" id="2_agy1f"]
 [ext_resource type="Texture2D" uid="uid://78rwcyc0y6ig" path="res://Sprites/Character/throw_club.png" id="3_agy1f"]
 
+[sub_resource type="Gradient" id="Gradient_dgcg1"]
+offsets = PackedFloat32Array(0, 0.9936306)
+colors = PackedColorArray(0.05882353, 0.05882353, 0.05882353, 0.50980395, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_agy1f"]
+gradient = SubResource("Gradient_dgcg1")
+width = 30
+height = 5
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.5)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyy32"]
 radius = 11.0
 height = 58.0
@@ -17,13 +29,18 @@ collision_layer = 0
 script = ExtResource("1_kdo8w")
 normal_texture = ExtResource("2_agy1f")
 thrown_texture = ExtResource("3_agy1f")
+shadow_ground_offset = 2.0
+shadow_throw_offset = 16.0
+max_arc_height = 14.0
 
 [node name="LogSprite" type="Sprite2D" parent="." unique_id=1695011423]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_agy1f")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1161703035]
+z_index = -1
 scale = Vector2(0.5, 0.5)
+texture = SubResource("GradientTexture2D_agy1f")
 
 [node name="HitboxShape" type="CollisionShape2D" parent="." unique_id=1409599832]
 position = Vector2(3, 2)

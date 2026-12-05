@@ -5,8 +5,11 @@ enum State { GROUNDED, HELD, THROWN }
 
 @export var normal_texture: Texture2D
 @export var thrown_texture: Texture2D
-@export var throw_speed: float = 380.0
-@export var max_throw_distance: float = 220.0
+@export var throw_speed: float = 220.0
+@export var max_throw_distance: float = 90.0
+@export var shadow_ground_offset: float = 6.0  # Distance below log when resting on ground
+@export var shadow_throw_offset: float = 14.0  # Extra downward offset while airborne
+@export var max_arc_height: float = 12.0       # Peak upward lift of the log sprite
 
 # Adjust this if the log image isn't drawn with the big end pointing RIGHT:
 # Big end points RIGHT = 0.0
@@ -44,6 +47,9 @@ func set_state(new_state: State) -> void:
 			log_sprite.rotation = 0.0
 			log_sprite.flip_h = false
 			shadow.visible = true
+			shadow.position = Vector2(0, shadow_ground_offset)
+			shadow.rotation = 0.0
+			shadow.scale = Vector2.ONE
 			thrower = null
 			
 		State.HELD:
@@ -75,20 +81,31 @@ func set_state(new_state: State) -> void:
 			log_sprite.rotation = flight_angle
 			hitbox_shape.rotation = flight_angle
 			shadow.visible = true
+			shadow.position = Vector2(0, shadow_throw_offset)
+			shadow.rotation = flight_angle # Keeps the oval shadow aligned with the log's direction
 			distance_traveled = 0.0
 
 func _physics_process(delta: float) -> void:
 	if current_state != State.THROWN:
 		return
 		
-	var step: Vector2 = throw_direction * throw_speed * delta
+	var progress: float = clamp(distance_traveled / max_throw_distance, 0.0, 1.0)
+	# Slow down gradually as it loses momentum (starts at 100% speed, drops to 55%)
+	var current_speed: float = lerp(throw_speed, throw_speed * 0.55, progress)
+	var arc_factor: float = sin(progress * PI) # 0.0 at start/end, 1.0 at peak
+	
+	var step: Vector2 = throw_direction * current_speed * delta
 	global_position += step
 	distance_traveled += step.length()
 	
-	# Create a slight parabolic arc (rises mid-throw, drops at the end)
-	var progress: float = clamp(distance_traveled / max_throw_distance, 0.0, 1.0)
-	var arc_height: float = sin(progress * PI) * 14.0
-	log_sprite.position.y = -4.0 - arc_height
+	# Lower, heavier arc (peaking at 8px instead of 14px)
+	var arc_height: float = sin(progress * PI) * 8.0
+	log_sprite.position.y = -2.0 - arc_height
+	log_sprite.position.y = -2.0 - (arc_factor * max_arc_height)
+	shadow.position.y = lerp(shadow_ground_offset, shadow_throw_offset, arc_factor)
+	# Slightly shrink shadow at the peak of the throw for extra depth
+	var shadow_scale: float = lerp(1.0, 0.75, arc_factor)
+	shadow.scale = Vector2(shadow_scale, shadow_scale)
 	
 	if distance_traveled >= max_throw_distance:
 		set_state(State.GROUNDED)
