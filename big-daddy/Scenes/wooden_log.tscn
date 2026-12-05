@@ -17,7 +17,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyy32"]
-radius = 11.0
+radius = 13.999999
 height = 58.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5a7ea"]
@@ -36,24 +36,27 @@ max_arc_height = 14.0
 [node name="LogSprite" type="Sprite2D" parent="." unique_id=1695011423]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_agy1f")
+offset = Vector2(24, 0)
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1161703035]
 z_index = -1
 scale = Vector2(0.5, 0.5)
 texture = SubResource("GradientTexture2D_agy1f")
+offset = Vector2(12, 0)
 
 [node name="HitboxShape" type="CollisionShape2D" parent="." unique_id=1409599832]
-position = Vector2(3, 2)
+position = Vector2(13, 1)
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 shape = SubResource("CapsuleShape2D_qyy32")
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=146090575]
+position = Vector2(12, 0)
 scale = Vector2(0.5, 0.5)
 collision_layer = 0
 
 [node name="PickupShape" type="CollisionShape2D" parent="PickupArea" unique_id=1965034837]
-position = Vector2(3, 2)
+position = Vector2(0, 2)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5a7ea")
 

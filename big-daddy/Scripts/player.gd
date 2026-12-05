@@ -39,7 +39,16 @@ func update_animation(input_dir: Vector2) -> void:
 		anim_player.play("walk_" + last_direction)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("throw") and held_log != null:
+	if held_log == null:
+		return
+		
+	# Prevent throwing or double-swinging mid-attack
+	if held_log.current_state == WoodenLog.State.SWINGING:
+		return
+		
+	if event.is_action_pressed("attack"):
+		held_log.swing(facing_vector, self)
+	elif event.is_action_pressed("throw"):
 		throw_held_log()
 
 func pick_up_log(log_node: WoodenLog) -> void:
