@@ -3,9 +3,12 @@ extends CharacterBody2D
 @export var speed: float = 150.0
 
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var carry_point: Marker2D = $CarryPoint
 
 # Tracks the last direction faced so idle plays the right direction
 var last_direction: String = "down"
+var held_log: WoodenLog = null
+var facing_vector: Vector2 = Vector2.DOWN
 
 func _physics_process(_delta: float) -> void:
 	# 1. Get input vector (works with WASD or Arrow keys by default)
@@ -26,7 +29,31 @@ func update_animation(input_dir: Vector2) -> void:
 		# Determine primary facing direction (prioritizes horizontal or vertical)
 		if abs(input_dir.x) > abs(input_dir.y):
 			last_direction = "right" if input_dir.x > 0 else "left"
+			facing_vector = Vector2.RIGHT if input_dir.x > 0 else Vector2.LEFT
 		else:
 			last_direction = "down" if input_dir.y > 0 else "up"
+			facing_vector = Vector2.DOWN if input_dir.y > 0 else Vector2.UP
 			
 		anim_player.play("walk_" + last_direction)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("throw") and held_log != null:
+		throw_held_log()
+
+func pick_up_log(log_node: WoodenLog) -> void:
+	if held_log != null:
+		return # Already carrying one
+		
+	held_log = log_node
+	held_log.set_state(WoodenLog.State.HELD)
+	
+	# Reparent onto CarryPoint and snap to (0, 0) local coordinates
+	held_log.call_deferred("reparent", carry_point, false)
+	held_log.set_deferred("position", Vector2.ZERO)
+
+func throw_held_log() -> void:
+	var log_to_throw: WoodenLog = held_log
+	held_log = null
+	
+	# Pass get_parent() (your Level node) so the log detaches from the Player
+	log_to_throw.throw(facing_vector, get_parent(), self)

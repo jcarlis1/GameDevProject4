@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d3a1due2ccyos"]
+
+[ext_resource type="Script" uid="uid://dudohex2o2evm" path="res://Scripts/wooden_log.gd" id="1_kdo8w"]
+[ext_resource type="Texture2D" uid="uid://cig0v6b6e6lv" path="res://Sprites/Character/Club.png" id="2_agy1f"]
+[ext_resource type="Texture2D" uid="uid://78rwcyc0y6ig" path="res://Sprites/Character/throw_club.png" id="3_agy1f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyy32"]
+radius = 11.0
+height = 58.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5a7ea"]
+radius = 12.0
+height = 66.0
+
+[node name="WoodenLog" type="Area2D" unique_id=107043520]
+collision_layer = 0
+script = ExtResource("1_kdo8w")
+normal_texture = ExtResource("2_agy1f")
+thrown_texture = ExtResource("3_agy1f")
+
+[node name="LogSprite" type="Sprite2D" parent="." unique_id=1695011423]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_agy1f")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1161703035]
+scale = Vector2(0.5, 0.5)
+
+[node name="HitboxShape" type="CollisionShape2D" parent="." unique_id=1409599832]
+position = Vector2(3, 2)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_qyy32")
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=146090575]
+scale = Vector2(0.5, 0.5)
+collision_layer = 0
+
+[node name="PickupShape" type="CollisionShape2D" parent="PickupArea" unique_id=1965034837]
+position = Vector2(3, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5a7ea")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
