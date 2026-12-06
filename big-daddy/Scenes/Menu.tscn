@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://df0dt0r6avgvy"]
+
+[ext_resource type="Texture2D" uid="uid://ckd1mmu1jl65s" path="res://Sprites/BigDaddyMain.png" id="1_3kf3n"]
+[ext_resource type="Script" uid="uid://dpg40km88tnyb" path="res://Scripts/menu.gd" id="1_6pedr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qyy32"]
+font_size = 77
+outline_size = 10
+outline_color = Color(0.8235294, 0.10980392, 0.16862746, 1)
+shadow_size = 5
+
+[node name="Menu" type="Control" unique_id=746024892]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6pedr")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1103311773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3kf3n")
+expand_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=1437483650]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.48600003
+anchor_right = 0.5
+anchor_bottom = 0.48600003
+offset_left = -185.0
+offset_top = -101.44
+offset_right = 189.0
+offset_bottom = 4.5599976
+grow_horizontal = 2
+grow_vertical = 2
+text = "BigDaddy!"
+label_settings = SubResource("LabelSettings_qyy32")
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=919840324]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -6.0
+offset_right = 48.5
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1575231877]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 65.0
+offset_right = 48.5
+offset_bottom = 113.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

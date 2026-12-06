@@ -1248,31 +1248,33 @@ position = Vector2(19, 83)
 y_sort_enabled = true
 position = Vector2(83, 49)
 
-[node name="BreakableFence" parent="." unique_id=1583382652 instance=ExtResource("4_8j60k")]
-position = Vector2(-87, 23)
-fence_type = 3
+[node name="DaddysFence" type="Node" parent="." unique_id=369805763]
 
-[node name="BreakableFence2" parent="." unique_id=589263245 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence2" parent="DaddysFence" unique_id=589263245 instance=ExtResource("4_8j60k")]
 position = Vector2(-87, 55)
 fence_type = 3
 
-[node name="BreakableFence3" parent="." unique_id=77591259 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence" parent="DaddysFence" unique_id=1583382652 instance=ExtResource("4_8j60k")]
+position = Vector2(-87, 23)
+fence_type = 3
+
+[node name="BreakableFence3" parent="DaddysFence" unique_id=77591259 instance=ExtResource("4_8j60k")]
 position = Vector2(-77, 5)
 
-[node name="BreakableFence4" parent="." unique_id=2012485536 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence4" parent="DaddysFence" unique_id=2012485536 instance=ExtResource("4_8j60k")]
 position = Vector2(-45, 5)
 
-[node name="BreakableFence5" parent="." unique_id=66891420 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence5" parent="DaddysFence" unique_id=66891420 instance=ExtResource("4_8j60k")]
 position = Vector2(-13, 5)
 
-[node name="BreakableFence6" parent="." unique_id=65518770 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence6" parent="DaddysFence" unique_id=65518770 instance=ExtResource("4_8j60k")]
 position = Vector2(19, 5)
 
-[node name="BreakableFence7" parent="." unique_id=383214622 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence7" parent="DaddysFence" unique_id=383214622 instance=ExtResource("4_8j60k")]
 position = Vector2(51, 5)
 
-[node name="BreakableFence8" parent="." unique_id=552007858 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence8" parent="DaddysFence" unique_id=552007858 instance=ExtResource("4_8j60k")]
 position = Vector2(83, 5)
 
-[node name="BreakableFence9" parent="." unique_id=980384232 instance=ExtResource("4_8j60k")]
+[node name="BreakableFence9" parent="DaddysFence" unique_id=980384232 instance=ExtResource("4_8j60k")]
 position = Vector2(115, 5)
