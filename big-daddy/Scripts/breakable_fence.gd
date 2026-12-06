@@ -53,17 +53,22 @@ func _update_fence_visuals() -> void:
 	if fence_textures.has(fence_type) and fence_textures[fence_type] != null:
 		fence_sprite.texture = fence_textures[fence_type]
 		
-	# Check the enum name prefix so all 6 VERTICAL_* types automatically get vertical collision
 	if collision_shape and collision_shape.shape is RectangleShape2D:
 		var rect: RectangleShape2D = collision_shape.shape.duplicate()
 		var type_name: String = FenceType.keys()[fence_type]
 		
-		if type_name.begins_with("VERTICAL"):
-			rect.size = Vector2(6, 16)
+		if type_name.begins_with("VERTICAL_LEFT"):
+			rect.size = Vector2(8, 32)
+			collision_shape.position = Vector2(-10, 0) # Aligns with left-edge post in 32x32 tile
+		elif type_name.begins_with("VERTICAL_RIGHT"):
+			rect.size = Vector2(8, 32)
+			collision_shape.position = Vector2(10, 0)  # Aligns with right-edge post in 32x32 tile
 		elif type_name.begins_with("CORNER"):
-			rect.size = Vector2(12, 12)
+			rect.size = Vector2(20, 20)
+			collision_shape.position = Vector2(0, 4)
 		else:
-			rect.size = Vector2(16, 6)
+			rect.size = Vector2(32, 10)
+			collision_shape.position = Vector2(0, 8)   # Aligns with bottom rail of horizontal fence
 			
 		collision_shape.shape = rect
 

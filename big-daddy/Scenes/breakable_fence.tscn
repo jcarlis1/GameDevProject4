@@ -127,10 +127,9 @@ fence_textures = Dictionary[int, Texture2D]({
 texture = SubResource("AtlasTexture_iectf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=614824059]
-position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_b2cht")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=300634557]
+[node name="SplinterParticles" type="GPUParticles2D" parent="." unique_id=300634557]
 emitting = false
 amount = 10
 lifetime = 0.45
