@@ -75,5 +75,13 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Quit"
 
+[node name="Label" type="Label" parent="." unique_id=1358611393]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 457.0
+offset_right = 661.0
+offset_bottom = 480.0
+text = "Most assests from: limezu.pixel@gmail.com"
+
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
