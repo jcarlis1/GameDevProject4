@@ -169,57 +169,7 @@ func _on_pickup_area_body_entered(body: Node2D) -> void:
 	if current_state == State.GROUNDED and body.has_method("pick_up_log"):
 		body.pick_up_log(self)
 
-#func swing(dir: Vector2, owner_node: Node2D) -> void:
-	#if current_state != State.HELD:
-		#return
-		#
-	#thrower = owner_node
-	#set_state(State.SWINGING)
-	#
-	## Reset local position so the handle stays anchored in the player's hands
-	#position = Vector2.ZERO
-	#
-	## Determine facing direction (account for CarryPoint scale.x = -1 when facing left)
-	#var strike_dir: Vector2 = dir.normalized() if dir != Vector2.ZERO else Vector2.DOWN
-	#var parent_mirror: float = sign(get_parent().scale.x) if get_parent() else 1.0
-	#
-	## Base angle pointing in the player's facing direction
-	#var base_angle: float = strike_dir.angle() + deg_to_rad(sprite_angle_offset_deg)
-	#if parent_mirror < 0.0:
-		#base_angle = -base_angle + PI
-		#
-	## Keep hitbox aimed straight ahead at the impact zone in front of the player
-	#hitbox_shape.rotation = base_angle
-	#
-	## Calculate the "overhead" angle vs. the "slammed down" angle
-	## When facing right/left, negative rotation lifts the big end UP, positive slams it DOWN
-	#var overhead_angle: float = base_angle - deg_to_rad(100.0)
-	#var slam_angle: float = base_angle + deg_to_rad(25.0)
-	#
-	## Adjust wind-up/slam angles if facing straight UP or DOWN so the chop still reads clearly
-	#if abs(strike_dir.y) > abs(strike_dir.x):
-		#if strike_dir.y > 0: # Facing DOWN: lift high (-110 deg) and chop straight down (+90 deg)
-			#overhead_angle = deg_to_rad(-125.0)
-			#slam_angle = deg_to_rad(90.0)
-		#else: # Facing UP: lift back (+110 deg) and chop forward (-90 deg)
-			#overhead_angle = deg_to_rad(125.0)
-			#slam_angle = deg_to_rad(-90.0)
-			#
-	## Start at current angle and animate the chop
-	#log_sprite.rotation = base_angle
-	#var tween: Tween = create_tween()
-	#
-	## 1. Wind-up: raise the big end overhead (fast, easing out at the top)
-	#tween.tween_property(log_sprite, "rotation", overhead_angle, swing_duration * 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	#tween.tween_callback(func(): hitbox_shape.set_deferred("disabled", false))
-	## 2. Chop: slam the big end straight down onto the ground (fast acceleration)
-	#tween.tween_property(log_sprite, "rotation", slam_angle, swing_duration * 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
-	#
-	## 3. Impact pause: hold the log on the ground briefly so the hit feels heavy
-	#tween.tween_interval(swing_duration * 0.25)
-	#
-	## 4. Return to normal carry pose
-	#tween.tween_callback(_finish_swing)
+
 func swing(dir: Vector2, owner_node: Node2D) -> void:
 	if current_state != State.HELD:
 		return

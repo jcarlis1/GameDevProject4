@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://xn2glj15w3ij"]
+
+[ext_resource type="Texture2D" uid="uid://da5vsxbyvchfo" path="res://Sprites/Buildings/24_Additional_Houses_32x32.png" id="1_3wj6a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyy32"]
+atlas = ExtResource("1_3wj6a")
+region = Rect2(0, 1632, 352, 512)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtjvt"]
+size = Vector2(93, 63)
+
+[node name="House2Porch" type="StaticBody2D" unique_id=1161802666]
+y_sort_enabled = true
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1542535391]
+position = Vector2(43, -21)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_qyy32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1889457436]
+position = Vector2(46.5, 13.5)
+shape = SubResource("RectangleShape2D_xtjvt")

@@ -25,6 +25,7 @@ radius = 12.0
 height = 66.0
 
 [node name="WoodenLog" type="Area2D" unique_id=107043520]
+y_sort_enabled = true
 collision_layer = 0
 script = ExtResource("1_kdo8w")
 normal_texture = ExtResource("2_agy1f")
@@ -34,6 +35,7 @@ shadow_throw_offset = 16.0
 max_arc_height = 14.0
 
 [node name="LogSprite" type="Sprite2D" parent="." unique_id=1695011423]
+y_sort_enabled = true
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_agy1f")
 offset = Vector2(24, 0)

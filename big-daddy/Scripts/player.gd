@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 150.0
-@export_range(0.1, 1.0, 0.05) var carry_speed_multiplier: float = 0.60 # 65% speed while carrying
+@export_range(0.1, 1.0, 0.05) var carry_speed_multiplier: float = 0.50 # 65% speed while carrying
 
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var carry_point: Marker2D = $CarryPoint
