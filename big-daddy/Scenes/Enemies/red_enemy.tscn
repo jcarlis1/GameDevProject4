@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dlmt8vdqrpuw7"]
+
+[ext_resource type="PackedScene" uid="uid://c7vljdhhjwl6c" path="res://Scenes/enemy_base.tscn" id="1_geyed"]
+[ext_resource type="Texture2D" uid="uid://cy7jhd2pcxhpa" path="res://Sprites/Enemies/Tiyanak.png" id="2_0vtrn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f1l1"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hr02v"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah7j3"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uiajq"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chxbu"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph513"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hx0y"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lo83c"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5j4r"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lm62"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(0, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blmxh"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(24, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjftk"]
+atlas = ExtResource("2_0vtrn")
+region = Rect2(48, 72, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aecsg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3f1l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hr02v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah7j3")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uiajq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chxbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph513")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hx0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lo83c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5j4r")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lm62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blmxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjftk")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 6.0
+}]
+
+[node name="RedEnemy" unique_id=727830488 instance=ExtResource("1_geyed")]
+squish_color = Color(0.41477373, 0.018763376, 0.06829294, 1)
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1922926188]
+sprite_frames = SubResource("SpriteFrames_aecsg")
+animation = &"walk_up"

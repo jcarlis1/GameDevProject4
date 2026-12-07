@@ -146,8 +146,8 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _handle_impact(target: Node) -> void:
 	# 1. Squash enemies (give enemy scripts a squash() or take_damage() method)
-	if target.is_in_group("enemies") and target.has_method("squash"):
-		target.squash()
+	if target.is_in_group("enemies") and target.has_method("squish"):
+		target.squish()
 		# Do NOT stop the log here if you want a heavy log to plow through multiple enemies!
 		return
 		
