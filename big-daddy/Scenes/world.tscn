@@ -12083,6 +12083,7 @@ text = "Move: WASD / Arrow Keys
 Walk over log to pick it up
 Attack: left click / shift
 Throw: right click / spacebar
+Press Esc to exit game.
 Break or smash everything you can!"
 
 [node name="DismissButton" type="Button" parent="ControlsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1283519725]
