@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ccd248x5v7vnp"]
+
+[ext_resource type="PackedScene" uid="uid://bttafegjr43gx" path="res://Scenes/breakable_car.tscn" id="1_p775a"]
+[ext_resource type="Texture2D" uid="uid://cc7o5cyawqamm" path="res://Sprites/Cars/ME_Singles_Vehicles_32x32_Car_Right_6.png" id="2_t622h"]
+[ext_resource type="Texture2D" uid="uid://gcha72gjfswp" path="res://Sprites/Cars/3_City_Props_32x32.png" id="3_540o4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al7f8"]
+atlas = ExtResource("3_540o4")
+region = Rect2(352, 2144, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vf1jk"]
+atlas = ExtResource("3_540o4")
+region = Rect2(608, 2240, 128, 96)
+
+[node name="GreyCar" unique_id=723763544 instance=ExtResource("1_p775a")]
+intact_texture = ExtResource("2_t622h")
+damaged_stage_1_texture = SubResource("AtlasTexture_al7f8")
+damaged_stage_2_texture = SubResource("AtlasTexture_vf1jk")
+particle_tint = Color(0.4982956, 0.4796754, 0.5819978, 1)

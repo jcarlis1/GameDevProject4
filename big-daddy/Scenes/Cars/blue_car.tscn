@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b8r1kj6uwljri"]
+
+[ext_resource type="PackedScene" uid="uid://bttafegjr43gx" path="res://Scenes/breakable_car.tscn" id="1_t78xv"]
+[ext_resource type="Texture2D" uid="uid://c3uk0ve57ues" path="res://Sprites/Cars/ME_Singles_Vehicles_32x32_Car_Right_2.png" id="2_t78xv"]
+[ext_resource type="Texture2D" uid="uid://gcha72gjfswp" path="res://Sprites/Cars/3_City_Props_32x32.png" id="3_hjjlg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al7f8"]
+atlas = ExtResource("3_hjjlg")
+region = Rect2(480, 2016, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vf1jk"]
+atlas = ExtResource("3_hjjlg")
+region = Rect2(352, 2240, 128, 96)
+
+[node name="BlueCar" unique_id=723763544 instance=ExtResource("1_t78xv")]
+intact_texture = ExtResource("2_t78xv")
+damaged_stage_1_texture = SubResource("AtlasTexture_al7f8")
+damaged_stage_2_texture = SubResource("AtlasTexture_vf1jk")
+particle_tint = Color(0.3513854, 0.519567, 0.62200475, 1)

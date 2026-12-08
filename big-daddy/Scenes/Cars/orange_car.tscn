@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ck1mmnvslasdk"]
+
+[ext_resource type="PackedScene" uid="uid://bttafegjr43gx" path="res://Scenes/breakable_car.tscn" id="1_76kj8"]
+[ext_resource type="Texture2D" uid="uid://dw33x10rh7db5" path="res://Sprites/Cars/ME_Singles_Vehicles_32x32_Car_Right_5.png" id="2_76kj8"]
+[ext_resource type="Texture2D" uid="uid://gcha72gjfswp" path="res://Sprites/Cars/3_City_Props_32x32.png" id="3_m4smi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al7f8"]
+atlas = ExtResource("3_m4smi")
+region = Rect2(736, 2016, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vf1jk"]
+atlas = ExtResource("3_m4smi")
+region = Rect2(480, 2240, 128, 96)
+
+[node name="OrangeCar" unique_id=723763544 instance=ExtResource("1_76kj8")]
+intact_texture = ExtResource("2_76kj8")
+damaged_stage_1_texture = SubResource("AtlasTexture_al7f8")
+damaged_stage_2_texture = SubResource("AtlasTexture_vf1jk")
+particle_tint = Color(0.8045239, 0.31671464, 0.1666382, 1)

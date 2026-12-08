@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bttafegjr43gx"]
+
+[ext_resource type="Script" uid="uid://05reb2vmxqtc" path="res://Scripts/breakable_car.gd" id="1_mphec"]
+[ext_resource type="Texture2D" uid="uid://cc7o5cyawqamm" path="res://Sprites/Cars/ME_Singles_Vehicles_32x32_Car_Right_6.png" id="2_s1eey"]
+[ext_resource type="AudioStream" uid="uid://db63ot1ujhwpk" path="res://Sounds/hitMetal.wav" id="3_x6qik"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyy32"]
+size = Vector2(71, 17)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xtjvt"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 60.0
+initial_velocity_max = 130.0
+gravity = Vector3(0, 260, 0)
+scale_min = 2.5
+scale_max = 5.0
+
+[node name="BreakableCar" type="StaticBody2D" unique_id=723763544 groups=["breakable_cars"]]
+y_sort_enabled = true
+script = ExtResource("1_mphec")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1447842625]
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_s1eey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291317447]
+position = Vector2(0.5, -11.5)
+shape = SubResource("RectangleShape2D_qyy32")
+
+[node name="SmashParticles" type="GPUParticles2D" parent="." unique_id=151184918]
+emitting = false
+amount = 18
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_xtjvt")
+
+[node name="SmashSound" type="AudioStreamPlayer2D" parent="." unique_id=864913472]
+stream = ExtResource("3_x6qik")

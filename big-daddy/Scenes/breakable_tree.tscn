@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://usnoqx0vm1o"]
+
+[ext_resource type="Script" uid="uid://c65l7uywlx7ap" path="res://Scripts/breakable_tree.gd" id="1_pcyb4"]
+[ext_resource type="Texture2D" uid="uid://cj3qxm3eowklu" path="res://Sprites/Terrain/11_Camping_32x32.png" id="2_cxad2"]
+[ext_resource type="AudioStream" uid="uid://roovudoy7srw" path="res://Sounds/WoodBreak.wav" id="3_vky8n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyy32"]
+atlas = ExtResource("2_cxad2")
+region = Rect2(128, 2016, 128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtjvt"]
+size = Vector2(30, 31)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lp5if"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 120.0
+initial_velocity_min = 60.0
+initial_velocity_max = 130.0
+gravity = Vector3(0, 260, 0)
+scale_min = 2.5
+scale_max = 5.0
+
+[node name="BreakableTree" type="StaticBody2D" unique_id=2031133450 groups=["breakable_trees"]]
+y_sort_enabled = true
+script = ExtResource("1_pcyb4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1746591443]
+position = Vector2(1, -65)
+texture = SubResource("AtlasTexture_qyy32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269461933]
+position = Vector2(0, -15.5)
+shape = SubResource("RectangleShape2D_xtjvt")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1166295468]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_lp5if")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2121925701]
+stream = ExtResource("3_vky8n")

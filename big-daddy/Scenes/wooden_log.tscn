@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dudohex2o2evm" path="res://Scripts/wooden_log.gd" id="1_kdo8w"]
 [ext_resource type="Texture2D" uid="uid://cig0v6b6e6lv" path="res://Sprites/Character/Club.png" id="2_agy1f"]
 [ext_resource type="Texture2D" uid="uid://78rwcyc0y6ig" path="res://Sprites/Character/throw_club.png" id="3_agy1f"]
+[ext_resource type="AudioStream" uid="uid://roovudoy7srw" path="res://Sounds/WoodBreak.wav" id="4_tv7pm"]
+[ext_resource type="AudioStream" uid="uid://bnynwp4rkt3a8" path="res://Sounds/Thud.wav" id="5_mapsw"]
+[ext_resource type="AudioStream" uid="uid://c8ornc4s18pp3" path="res://Sounds/thrown.wav" id="6_mapsw"]
 
 [sub_resource type="Gradient" id="Gradient_dgcg1"]
 offsets = PackedFloat32Array(0, 0.9936306)
@@ -61,6 +64,15 @@ collision_layer = 0
 position = Vector2(0, 2)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5a7ea")
+
+[node name="FenceBreakSound" type="AudioStreamPlayer2D" parent="." unique_id=1164505649]
+stream = ExtResource("4_tv7pm")
+
+[node name="GroundHitSound" type="AudioStreamPlayer2D" parent="." unique_id=1152540464]
+stream = ExtResource("5_mapsw")
+
+[node name="ThrowLandSound" type="AudioStreamPlayer2D" parent="." unique_id=95804772]
+stream = ExtResource("6_mapsw")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsckwv1u28gfw" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://kp2m7xx5yjgr" path="res://Sprites/Character/player_unarmed.png" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://s57nfra4opu8" path="res://Scripts/camera_shake.gd" id="3_6t5aa"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyy32"]
 
@@ -953,6 +954,7 @@ libraries/ = SubResource("AnimationLibrary_pu2lt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148479473]
 zoom = Vector2(2.5, 2.5)
+script = ExtResource("3_6t5aa")
 
 [node name="CarryPoint" type="Marker2D" parent="." unique_id=1155785579]
 z_index = 1

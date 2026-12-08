@@ -24,17 +24,26 @@ enum State { GROUNDED, HELD, SWINGING, THROWN }
 @onready var shadow: Sprite2D = $Shadow
 @onready var hitbox_shape: CollisionShape2D = $HitboxShape
 @onready var pickup_shape: CollisionShape2D = $PickupArea/PickupShape
+@onready var fence_break_sound: AudioStreamPlayer2D = $FenceBreakSound
+@onready var ground_hit_sound: AudioStreamPlayer2D = $GroundHitSound
+@onready var throw_land_sound: AudioStreamPlayer2D = $ThrowLandSound
 
 var current_state: State = State.GROUNDED
 var throw_direction: Vector2 = Vector2.ZERO
 var distance_traveled: float = 0.0
 var thrower: Node2D = null
+var _hit_fence_this_swing: bool = false
 
 func _ready() -> void:
 	set_state(State.GROUNDED)
 
 func set_state(new_state: State) -> void:
+	var previous_state := current_state
 	current_state = new_state
+	
+	if previous_state == State.THROWN and new_state == State.GROUNDED:
+		throw_land_sound.pitch_scale = randf_range(0.92, 1.08)
+		throw_land_sound.play()
 	
 	match current_state:
 		State.GROUNDED:
@@ -153,8 +162,17 @@ func _handle_impact(target: Node) -> void:
 		
 	# 2. Break fences (give breakable fence scenes a break_apart() method)
 	if target.is_in_group("breakable_fences") and target.has_method("break_apart"):
+		_hit_fence_this_swing = true
+		fence_break_sound.pitch_scale = randf_range(0.92, 1.08)
+		fence_break_sound.play()
 		target.break_apart()
 		# Slow the log down slightly after smashing a fence, or drop it:
+		if current_state == State.THROWN:
+			set_state(State.GROUNDED)
+		return
+	if target.is_in_group("breakable_cars") and target.has_method("take_hit"):
+		_hit_fence_this_swing = true
+		target.take_hit()
 		if current_state == State.THROWN:
 			set_state(State.GROUNDED)
 		return
@@ -171,6 +189,7 @@ func _on_pickup_area_body_entered(body: Node2D) -> void:
 
 
 func swing(dir: Vector2, owner_node: Node2D) -> void:
+	_hit_fence_this_swing = false
 	if current_state != State.HELD:
 		return
 		
@@ -254,5 +273,14 @@ func swing(dir: Vector2, owner_node: Node2D) -> void:
 	tween.tween_callback(_finish_swing)
 
 func _finish_swing() -> void:
+	if not _hit_fence_this_swing:
+		ground_hit_sound.pitch_scale = randf_range(0.92, 1.08)
+		ground_hit_sound.play()
+		_trigger_camera_shake(3.0, 30.0)
 	if current_state == State.SWINGING:
 		set_state(State.HELD)
+
+func _trigger_camera_shake(strength: float, decay: float) -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method("shake"):
+		cam.shake(strength, decay)
