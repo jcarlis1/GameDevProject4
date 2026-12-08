@@ -11797,8 +11797,20 @@ position = Vector2(287, 240)
 [node name="GreenTree_tall" parent="Trees" unique_id=1919884399 instance=ExtResource("8_0fj1v")]
 position = Vector2(586, 286)
 
+[node name="GreenTree_tall3" parent="Trees" unique_id=1525170880 instance=ExtResource("8_0fj1v")]
+position = Vector2(1124, 937)
+
+[node name="GreenTree_tall2" parent="Trees" unique_id=1596542276 instance=ExtResource("8_0fj1v")]
+position = Vector2(-666, 112)
+
 [node name="OrangeTree_skinny" parent="Trees" unique_id=2075542004 instance=ExtResource("7_k7acu")]
 position = Vector2(128, 153)
+
+[node name="OrangeTree_skinny2" parent="Trees" unique_id=1266238151 instance=ExtResource("7_k7acu")]
+position = Vector2(314, -185)
+
+[node name="OrangeTree_skinny3" parent="Trees" unique_id=963584101 instance=ExtResource("7_k7acu")]
+position = Vector2(1122, -36)
 
 [node name="FencesRight" type="Node" parent="." unique_id=984195021]
 
@@ -11846,6 +11858,46 @@ fence_type = 1
 position = Vector2(494, 50)
 fence_type = 13
 
+[node name="BreakableFence48" parent="FencesRight" unique_id=931532842 instance=ExtResource("4_8j60k")]
+position = Vector2(525, 33)
+fence_type = 11
+
+[node name="BreakableFence49" parent="FencesRight" unique_id=1082953666 instance=ExtResource("4_8j60k")]
+position = Vector2(557, 33)
+fence_type = 2
+
+[node name="BreakableFence50" parent="FencesRight" unique_id=546869399 instance=ExtResource("4_8j60k")]
+position = Vector2(589, 33)
+fence_type = 2
+
+[node name="BreakableFence51" parent="FencesRight" unique_id=1507815237 instance=ExtResource("4_8j60k")]
+position = Vector2(620, 33)
+fence_type = 2
+
+[node name="BreakableFence52" parent="FencesRight" unique_id=1243610660 instance=ExtResource("4_8j60k")]
+position = Vector2(652, 33)
+fence_type = 2
+
+[node name="BreakableFence53" parent="FencesRight" unique_id=2132482727 instance=ExtResource("4_8j60k")]
+position = Vector2(684, 33)
+fence_type = 2
+
+[node name="BreakableFence54" parent="FencesRight" unique_id=1504039968 instance=ExtResource("4_8j60k")]
+position = Vector2(716, 33)
+fence_type = 2
+
+[node name="BreakableFence55" parent="FencesRight" unique_id=2143357398 instance=ExtResource("4_8j60k")]
+position = Vector2(748, 33)
+fence_type = 2
+
+[node name="BreakableFence56" parent="FencesRight" unique_id=940801925 instance=ExtResource("4_8j60k")]
+position = Vector2(780, 33)
+fence_type = 2
+
+[node name="BreakableFence57" parent="FencesRight" unique_id=1040094833 instance=ExtResource("4_8j60k")]
+position = Vector2(812, 33)
+fence_type = 2
+
 [node name="BreakableFence39" parent="FencesRight" unique_id=1003231926 instance=ExtResource("4_8j60k")]
 position = Vector2(494, 82)
 fence_type = 7
@@ -11881,6 +11933,56 @@ fence_type = 1
 [node name="BreakableFence47" parent="FencesRight" unique_id=1798905335 instance=ExtResource("4_8j60k")]
 position = Vector2(398, 242)
 fence_type = 1
+
+[node name="LeftFence" type="Node" parent="." unique_id=1876778867]
+
+[node name="BreakableFence" parent="LeftFence" unique_id=287587990 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 17)
+fence_type = 5
+
+[node name="BreakableFence2" parent="LeftFence" unique_id=1389232304 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 49)
+fence_type = 5
+
+[node name="BreakableFence3" parent="LeftFence" unique_id=975660388 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 81)
+fence_type = 5
+
+[node name="BreakableFence4" parent="LeftFence" unique_id=1883026768 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 113)
+fence_type = 5
+
+[node name="BreakableFence5" parent="LeftFence" unique_id=1507456579 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 145)
+fence_type = 5
+
+[node name="BreakableFence6" parent="LeftFence" unique_id=1752465713 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 177)
+fence_type = 5
+
+[node name="BreakableFence7" parent="LeftFence" unique_id=1662522221 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 209)
+fence_type = 5
+
+[node name="BreakableFence8" parent="LeftFence" unique_id=1066719627 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 241)
+fence_type = 5
+
+[node name="BreakableFence9" parent="LeftFence" unique_id=516031803 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 273)
+fence_type = 5
+
+[node name="BreakableFence10" parent="LeftFence" unique_id=546892135 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 305)
+fence_type = 5
+
+[node name="BreakableFence11" parent="LeftFence" unique_id=1811912616 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 337)
+fence_type = 5
+
+[node name="BreakableFence12" parent="LeftFence" unique_id=1778708028 instance=ExtResource("4_8j60k")]
+position = Vector2(-429, 369)
+fence_type = 5
 
 [node name="Enemies" type="Node" parent="." unique_id=1994596680]
 
