@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ckd1mmu1jl65s" path="res://Sprites/BigDaddyMain.png" id="1_3kf3n"]
 [ext_resource type="Script" uid="uid://dpg40km88tnyb" path="res://Scripts/menu.gd" id="1_6pedr"]
+[ext_resource type="AudioStream" uid="uid://kkce2b2evd0v" path="res://Sounds/BackgroundMusic.mp3" id="3_syfuq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qyy32"]
 font_size = 77
@@ -82,6 +83,11 @@ offset_top = 457.0
 offset_right = 661.0
 offset_bottom = 480.0
 text = "Most assests from: limezu.pixel@gmail.com"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=598995634]
+stream = ExtResource("3_syfuq")
+volume_db = -18.667
+autoplay = true
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
