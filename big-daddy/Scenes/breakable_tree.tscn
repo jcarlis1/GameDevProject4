@@ -33,12 +33,12 @@ texture = SubResource("AtlasTexture_qyy32")
 position = Vector2(0, -15.5)
 shape = SubResource("RectangleShape2D_xtjvt")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1166295468]
+[node name="SmashParticles" type="GPUParticles2D" parent="." unique_id=1166295468]
 emitting = false
 amount = 12
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_lp5if")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2121925701]
+[node name="SmashSound" type="AudioStreamPlayer2D" parent="." unique_id=2121925701]
 stream = ExtResource("3_vky8n")

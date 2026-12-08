@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bbvbad4rlsxgt"]
+
+[ext_resource type="PackedScene" uid="uid://usnoqx0vm1o" path="res://Scenes/breakable_tree.tscn" id="1_e5rkd"]
+
+[node name="BrownTree" unique_id=2031133450 instance=ExtResource("1_e5rkd")]

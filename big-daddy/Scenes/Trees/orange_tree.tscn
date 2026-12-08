@@ -1,22 +1,13 @@
 [gd_scene format=3 uid="uid://cnf8xn57puad5"]
 
-[ext_resource type="Texture2D" uid="uid://cj3qxm3eowklu" path="res://Sprites/Terrain/11_Camping_32x32.png" id="1_e2tc2"]
+[ext_resource type="PackedScene" uid="uid://usnoqx0vm1o" path="res://Scenes/breakable_tree.tscn" id="1_8wn1s"]
+[ext_resource type="Texture2D" uid="uid://cj3qxm3eowklu" path="res://Sprites/Terrain/11_Camping_32x32.png" id="2_tiyis"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qyy32"]
-atlas = ExtResource("1_e2tc2")
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6pfv"]
+atlas = ExtResource("2_tiyis")
 region = Rect2(128, 2880, 128, 128)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtjvt"]
-size = Vector2(29.5, 31.5)
+[node name="OrangeTree" unique_id=2031133450 instance=ExtResource("1_8wn1s")]
 
-[node name="OrangeTree_tall" type="StaticBody2D" unique_id=1919884399]
-y_sort_enabled = true
-
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1554752317]
-y_sort_enabled = true
-position = Vector2(15, -33)
-texture = SubResource("AtlasTexture_qyy32")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773823941]
-position = Vector2(14.25, 15.25)
-shape = SubResource("RectangleShape2D_xtjvt")
+[node name="Sprite2D" parent="." index="0" unique_id=1746591443]
+texture = SubResource("AtlasTexture_l6pfv")

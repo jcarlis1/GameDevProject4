@@ -176,6 +176,13 @@ func _handle_impact(target: Node) -> void:
 		if current_state == State.THROWN:
 			set_state(State.GROUNDED)
 		return
+	
+	if target.is_in_group("breakable_trees") and target.has_method("take_hit"):
+		_hit_fence_this_swing = true
+		target.take_hit()
+		if current_state == State.THROWN:
+			set_state(State.GROUNDED)
+		return
 		
 	# 3. Hit a solid wall or unbreakable obstacle -> drop to the ground
 	if current_state == State.THROWN:

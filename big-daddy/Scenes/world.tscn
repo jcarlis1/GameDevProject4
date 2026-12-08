@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c54goavn0ogtq"]
 
+[ext_resource type="Script" uid="uid://ca1yht6pu8mmu" path="res://Scripts/world.gd" id="1_1cojt"]
 [ext_resource type="PackedScene" uid="uid://dshwf3n2ibyh" path="res://Scenes/player.tscn" id="1_a02cp"]
 [ext_resource type="Texture2D" uid="uid://oeylk5383x1m" path="res://Sprites/Terrain/Godot_Autotiles_32x32.png" id="1_go701"]
 [ext_resource type="Texture2D" uid="uid://f5vt8hnvh3jg" path="res://Sprites/Terrain/2_City_Terrains_32x32.png" id="2_5v1tr"]
@@ -7,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://kmxldepvknv3" path="res://Scenes/breakable_fence.tscn" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://b8vb1f4cxeinf" path="res://Scenes/Houses/house1_bush.tscn" id="5_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://xn2glj15w3ij" path="res://Scenes/Houses/house2_porch.tscn" id="6_o06y3"]
-[ext_resource type="PackedScene" uid="uid://cnf8xn57puad5" path="res://Scenes/Trees/orange_tree.tscn" id="7_k7acu"]
-[ext_resource type="PackedScene" uid="uid://c8rmssgsr1x5n" path="res://Scenes/Trees/green_tree.tscn" id="8_0fj1v"]
 [ext_resource type="PackedScene" uid="uid://dlmt8vdqrpuw7" path="res://Scenes/Enemies/red_enemy.tscn" id="10_0fj1v"]
+[ext_resource type="PackedScene" uid="uid://cnf8xn57puad5" path="res://Scenes/Trees/orange_tree.tscn" id="10_0pcbe"]
+[ext_resource type="PackedScene" uid="uid://bbvbad4rlsxgt" path="res://Scenes/Trees/brown_tree.tscn" id="11_axeuq"]
 [ext_resource type="PackedScene" uid="uid://b7s6adjsf2yvk" path="res://Scenes/Enemies/yellow_enemy.tscn" id="11_ikia7"]
 [ext_resource type="Texture2D" uid="uid://b4e0trjgf1sbv" path="res://Sprites/Terrain/17_Garden_32x32.png" id="12_c5t2i"]
 [ext_resource type="PackedScene" uid="uid://drw3y4aqmg123" path="res://Scenes/Enemies/purple_enemy.tscn" id="13_0pcbe"]
@@ -18,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://b8r1kj6uwljri" path="res://Scenes/Cars/blue_car.tscn" id="15_kn0ld"]
 [ext_resource type="PackedScene" uid="uid://ccd248x5v7vnp" path="res://Scenes/Cars/grey_car.tscn" id="16_t2t4p"]
 [ext_resource type="PackedScene" uid="uid://ck1mmnvslasdk" path="res://Scenes/Cars/orange_car.tscn" id="17_0pcbe"]
+[ext_resource type="PackedScene" uid="uid://c8rmssgsr1x5n" path="res://Scenes/Trees/green_tree.tscn" id="17_t2t4p"]
+[ext_resource type="Script" uid="uid://4lmpbg58ri3g" path="res://Scripts/controls_popup.gd" id="21_yq1aw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a7ea"]
 texture = ExtResource("1_go701")
@@ -11617,6 +11620,7 @@ sources/0 = SubResource("TileSetAtlasSource_e0ngr")
 
 [node name="World" type="Node2D" unique_id=1288084920]
 y_sort_enabled = true
+script = ExtResource("1_1cojt")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=727084699]
 z_index = -10
@@ -11745,23 +11749,43 @@ position = Vector2(287, 240)
 
 [node name="Trees" type="Node" parent="." unique_id=693338200]
 
-[node name="GreenTree_tall" parent="Trees" unique_id=1919884399 instance=ExtResource("8_0fj1v")]
-position = Vector2(586, 286)
+[node name="GreenTree" parent="Trees" unique_id=2031133450 instance=ExtResource("17_t2t4p")]
+position = Vector2(150, 195)
+max_hits = 3
 
-[node name="GreenTree_tall3" parent="Trees" unique_id=1525170880 instance=ExtResource("8_0fj1v")]
-position = Vector2(1124, 937)
+[node name="OrangeTree" parent="Trees" unique_id=2024480811 instance=ExtResource("10_0pcbe")]
+position = Vector2(-634, 143)
 
-[node name="GreenTree_tall2" parent="Trees" unique_id=1596542276 instance=ExtResource("8_0fj1v")]
-position = Vector2(-666, 112)
+[node name="OrangeTree2" parent="Trees" unique_id=1060099412 instance=ExtResource("10_0pcbe")]
+position = Vector2(1131, 129)
 
-[node name="OrangeTree_skinny" parent="Trees" unique_id=2075542004 instance=ExtResource("7_k7acu")]
-position = Vector2(128, 153)
+[node name="GreenTree2" parent="Trees" unique_id=1748638619 instance=ExtResource("17_t2t4p")]
+position = Vector2(753, 952)
+max_hits = 3
 
-[node name="OrangeTree_skinny2" parent="Trees" unique_id=1266238151 instance=ExtResource("7_k7acu")]
-position = Vector2(314, -185)
+[node name="BrownTree" parent="Trees" unique_id=342816826 instance=ExtResource("11_axeuq")]
+position = Vector2(56, -46)
 
-[node name="OrangeTree_skinny3" parent="Trees" unique_id=963584101 instance=ExtResource("7_k7acu")]
-position = Vector2(1122, -36)
+[node name="BrownTree2" parent="Trees" unique_id=93688129 instance=ExtResource("11_axeuq")]
+position = Vector2(-160, 682)
+
+[node name="BrownTree3" parent="Trees" unique_id=1437247206 instance=ExtResource("11_axeuq")]
+position = Vector2(1149, 883)
+
+[node name="GreenTree3" parent="Trees" unique_id=813049031 instance=ExtResource("17_t2t4p")]
+position = Vector2(609, 334)
+
+[node name="OrangeTree3" parent="Trees" unique_id=1536898710 instance=ExtResource("10_0pcbe")]
+position = Vector2(621, -58)
+
+[node name="PurpleEnemy" parent="Trees" unique_id=727830488 instance=ExtResource("13_0pcbe")]
+position = Vector2(-302, -66)
+
+[node name="RedEnemy" parent="Trees" unique_id=1437084683 instance=ExtResource("10_0fj1v")]
+position = Vector2(-154, 210)
+
+[node name="YellowEnemy" parent="Trees" unique_id=820977037 instance=ExtResource("11_ikia7")]
+position = Vector2(707, 493)
 
 [node name="FencesRight" type="Node" parent="." unique_id=984195021]
 
@@ -11940,11 +11964,56 @@ fence_type = 5
 [node name="YellowEnemy" parent="Enemies" unique_id=26462640 instance=ExtResource("11_ikia7")]
 position = Vector2(290, 115)
 
-[node name="RedEnemy" parent="Enemies" unique_id=727830488 instance=ExtResource("10_0fj1v")]
+[node name="RedEnemy" parent="Enemies" unique_id=1803009748 instance=ExtResource("10_0fj1v")]
 position = Vector2(75, 12)
 
 [node name="PurpleEnemy" parent="Enemies" unique_id=504619985 instance=ExtResource("13_0pcbe")]
-position = Vector2(-645, -249)
+position = Vector2(-635, -258)
+
+[node name="YellowEnemy2" parent="Enemies" unique_id=540082828 instance=ExtResource("11_ikia7")]
+position = Vector2(-685, 181)
+
+[node name="PurpleEnemy2" parent="Enemies" unique_id=18194314 instance=ExtResource("13_0pcbe")]
+position = Vector2(-643, 565)
+
+[node name="RedEnemy2" parent="Enemies" unique_id=1843745093 instance=ExtResource("10_0fj1v")]
+position = Vector2(-359, 883)
+
+[node name="YellowEnemy3" parent="Enemies" unique_id=1666621741 instance=ExtResource("11_ikia7")]
+position = Vector2(229, 632)
+
+[node name="RedEnemy3" parent="Enemies" unique_id=1256111158 instance=ExtResource("10_0fj1v")]
+position = Vector2(630, 969)
+
+[node name="PurpleEnemy3" parent="Enemies" unique_id=1519975931 instance=ExtResource("13_0pcbe")]
+position = Vector2(1012, 647)
+
+[node name="YellowEnemy4" parent="Enemies" unique_id=2117845497 instance=ExtResource("11_ikia7")]
+position = Vector2(1137, 182)
+
+[node name="RedEnemy4" parent="Enemies" unique_id=301210888 instance=ExtResource("10_0fj1v")]
+position = Vector2(1077, -213)
+
+[node name="YellowEnemy5" parent="Enemies" unique_id=1231944026 instance=ExtResource("11_ikia7")]
+position = Vector2(581, -217)
+
+[node name="PurpleEnemy4" parent="Enemies" unique_id=837486278 instance=ExtResource("13_0pcbe")]
+position = Vector2(547, 294)
+
+[node name="YellowEnemy6" parent="Enemies" unique_id=1830157326 instance=ExtResource("11_ikia7")]
+position = Vector2(-283, -239)
+
+[node name="PurpleEnemy5" parent="Enemies" unique_id=104747876 instance=ExtResource("13_0pcbe")]
+position = Vector2(-329, 162)
+
+[node name="PurpleEnemy6" parent="Enemies" unique_id=681517538 instance=ExtResource("13_0pcbe")]
+position = Vector2(-38, 388)
+
+[node name="RedEnemy5" parent="Enemies" unique_id=1943658833 instance=ExtResource("10_0fj1v")]
+position = Vector2(-1, 948)
+
+[node name="RedEnemy6" parent="Enemies" unique_id=1417042278 instance=ExtResource("10_0fj1v")]
+position = Vector2(828, -27)
 
 [node name="MazeWalls" type="TileMapLayer" parent="." unique_id=1711823839]
 y_sort_enabled = true
@@ -11981,3 +12050,50 @@ position = Vector2(1087, 451)
 
 [node name="OrangeCar3" parent="Cars" unique_id=116307756 instance=ExtResource("17_0pcbe")]
 position = Vector2(614, 577)
+
+[node name="ControlsPopup" type="CanvasLayer" parent="." unique_id=1955744263]
+script = ExtResource("21_yq1aw")
+
+[node name="PanelContainer" type="PanelContainer" parent="ControlsPopup" unique_id=661662125]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_right = 125.0
+offset_bottom = 172.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ControlsPopup/PanelContainer" unique_id=332628472]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlsPopup/PanelContainer/MarginContainer" unique_id=1252753349]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ControlsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1971388610]
+layout_mode = 2
+text = "How To Play;"
+
+[node name="BodyLabel" type="Label" parent="ControlsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=2029670389]
+layout_mode = 2
+text = "Move: WASD / Arrow Keys
+Walk over log to pick it up
+Attack: left click / shift
+Throw: right click / spacebar
+Break or smash everything you can!"
+
+[node name="DismissButton" type="Button" parent="ControlsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1283519725]
+layout_mode = 2
+text = "Close Help Window"
+
+[node name="HelpLabel" type="Label" parent="ControlsPopup" unique_id=76448421]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 118.0
+grow_vertical = 0
+text = "For Help press h"
